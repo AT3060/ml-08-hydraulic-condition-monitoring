@@ -10,9 +10,12 @@ class PCAMonitor:
     Two classic numbers from process monitoring are used:
     - SPE: squared reconstruction error, "this pattern is new"
     - T2:  distance from the center inside the PCA space, "known pattern, but extreme"
+
+    Keep almost all of the variance (default 99.9 %). Normal variation that PCA leaves out ends up
+    in the SPE and hides small faults (see experiments/compare_monitors.py).
     """
 
-    def __init__(self, n_components=0.95, false_alarm_rate=0.01):
+    def __init__(self, n_components=0.999, false_alarm_rate=0.01):
         self.n_components = n_components
         self.false_alarm_rate = false_alarm_rate
 

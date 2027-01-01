@@ -43,3 +43,19 @@ def test_predict_without_calibrate_gives_a_clear_error(normal):
     X, _ = normal
     with pytest.raises(RuntimeError, match="calibrate"):
         PCAMonitor(n_components=2).fit(X).predict(X)
+
+
+def test_more_variance_reveals_a_small_fault():
+    """Normal variation that PCA leaves out must not hide a small fault (issue #11)."""
+    rng = np.random.default_rng(0)
+    size = np.array([10.0, 1.5] + [0.05] * 18)  # one large, one medium and 18 tiny directions
+    X = rng.normal(size=(900, 20)) * size
+    faulty = X[600:].copy()
+    faulty[:, 10] += 0.6  # small, but far outside of the normal range of this direction
+
+    found = {}
+    for variance in (0.95, 0.999):
+        monitor = PCAMonitor(n_components=variance).fit(X[:300]).calibrate(X[300:600])
+        found[variance] = monitor.predict(faulty).mean()
+    assert found[0.95] < 0.1
+    assert found[0.999] > 0.95
