@@ -23,5 +23,6 @@ jobs:
           cache-dependency-path: pyproject.toml
       - run: pip install -e . pytest ruff
       - run: ruff check .
+      - run: "! git grep -nE '^(<{7}|>{7}) '"
       - run: ruff format --check .
       - run: pytest
