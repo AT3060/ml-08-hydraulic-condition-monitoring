@@ -1,0 +1,27 @@
+part,result,value
+PCA,dimensions for 95 % variance,4.0
+PCA,dimensions for 95 % variance (StandardScaler),8.0
+Compression,"PS1 error in bar, k = 1",6.811
+Compression,"PS1 error in bar, k = 10",0.634
+Compression,"PS1 error in bar, k = 100",0.161
+"Valve, PCA + logistic regression, split by run",accuracy with 2 dimensions,0.202
+"Valve, PCA + logistic regression, split by run",accuracy with 5 dimensions,0.99
+"Valve, PCA + logistic regression, split by run",accuracy with 10 dimensions,1.0
+"Valve, PCA + logistic regression, split by run",accuracy with 20 dimensions,1.0
+"Valve, PCA + logistic regression, split by run",accuracy with 50 dimensions,1.0
+"Valve, PCA + logistic regression, split by run",accuracy with 100 dimensions,1.0
+"Valve, PCA + logistic regression, split by run",accuracy with 200 dimensions,1.0
+"Valve, random forest on all values","accuracy, split by run",1.0
+"Valve, random forest on all values","accuracy, random split",1.0
+Monitor,cooler: ROC AUC,1.0
+Monitor,cooler: false alarms,0.075
+Monitor,cooler: faults found,1.0
+Monitor,valve: ROC AUC,0.867
+Monitor,valve: false alarms,0.156
+Monitor,valve: faults found,0.746
+Monitor,pump: ROC AUC,0.66
+Monitor,pump: false alarms,0.0
+Monitor,pump: faults found,0.036
+Monitor,accumulator: ROC AUC,0.474
+Monitor,accumulator: false alarms,0.444
+Monitor,accumulator: faults found,0.423
