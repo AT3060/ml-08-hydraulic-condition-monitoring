@@ -24,16 +24,27 @@ The last two rows are the most interesting result: the first two components hold
 
 ![Valve accuracy](images/04_valve_accuracy.png)
 
-**Can faults be found if only normal cycles are known?** Only partly.
+**Can faults be found if only normal cycles are known?** Mostly, after an improvement in version 1.1.0.
 
-| Component | Faults found | False alarms (goal: 5 %) | ROC AUC |
+The first monitor kept 95 % of the variance and was not usable for the pump and the accumulator. An experiment with 10 random splits of the runs (`experiments/compare_monitors.py`) compared two ideas:
+
+| ROC AUC (mean of 10 splits) | 95 % variance (v1.0) | **99.9 % variance (v1.1)** | 99.9 %, one monitor per cooler condition |
 |---|---|---|---|
-| Cooler | 100 % | 7.5 % | 1.000 |
-| Valve | 75 % (strong delays 100 %, small delay 24 %) | 15.6 % | 0.867 |
-| Pump | 4 % | 0 % | 0.660 |
-| Accumulator | 42 % | 44.4 % | 0.474 |
+| Cooler | 0.999 | **0.999** | – |
+| Valve | 0.837 | **0.997** | 0.862 |
+| Pump | 0.638 | **0.919** | 0.815 |
+| Accumulator | 0.614 | **0.853** | 0.888 |
 
-The monitor is not usable for the pump and the accumulator. A likely reason is that the other components keep changing in the normal data and hide the small effects. Improving this is the next step, see the open issues.
+Keeping more variance helps clearly. Small faults are in directions with very little variance. If PCA leaves normal variation out, it ends up in the reconstruction error and hides them. Separate monitors per cooler condition are only slightly better for the accumulator, but raise more false alarms (16 % instead of 6 %).
+
+| Version 1.1 | Faults found | False alarms (goal: 5 %) |
+|---|---|---|
+| Cooler | 100 % | 8 % |
+| Valve | 100 % | 11 % |
+| Pump | 47 % | 8 % |
+| Accumulator | 48 % | 6 % |
+
+The monitor still misses about half of the pump and accumulator faults at this alarm limit. The notebook shows the first version with 95 %.
 
 ![Maps](images/05_maps.png)
 
@@ -44,6 +55,7 @@ The monitor is not usable for the pump and the accumulator. A likely reason is t
 | `src/hydraulics/data.py` | Download with checksum, loading, cache |
 | `src/hydraulics/features.py` | Fair scaling per sensor, detection of repeated runs |
 | `src/hydraulics/monitor.py` | Fault alarm with PCA (SPE and T2) |
+| `experiments/compare_monitors.py` | Comparison of monitor settings on 10 splits |
 | `tests/` | Tests with small artificial data, run in the CI |
 | `notebooks/08_dimensionality_reduction.ipynb` | Analysis: PCA, randomized and incremental PCA, random projection, LLE, t-SNE |
 
@@ -67,7 +79,7 @@ The first run downloads about 77 MB from Zenodo.
 
 ## Limits
 
-The data comes from a laboratory test rig. The faults were set on purpose, so a real factory would be more difficult. The fault monitor was tested with a single split of the runs.
+The data comes from a laboratory test rig. The faults were set on purpose, so a real factory would be more difficult. The 99.9 % setting was chosen with the same faults that are shown in the table, so the results may be slightly too optimistic.
 
 ## Data and licence
 
