@@ -1,3 +1,3 @@
 """Dimensionality reduction and condition monitoring for a hydraulic system."""
 
-__version__ = "1.0.2"
+__version__ = "1.1.0"
