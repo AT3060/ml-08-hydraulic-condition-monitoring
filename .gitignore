@@ -1,0 +1,12 @@
+# Data: downloaded by the code, too large for Git
+data/
+
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
